@@ -1,8 +1,7 @@
 ---
-import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
-import logo from "../assets/logo-white.png";
+import Logo from "../assets/logo.svg";
 
 const services = [
   {
@@ -44,7 +43,7 @@ const organization = {
   <section class="wrap split who">
     <div class="label">
       <h2>Who we are</h2>
-      <Image src={logo} alt="Bithell Studios logo" width={150} densities={[1, 2]} class="logo" />
+      <Logo class="logo" role="img" aria-label="Bithell Studios logo" />
     </div>
     <p class="body lead">
       Bithell Studios is a creative development studio in the UK, run by{" "}

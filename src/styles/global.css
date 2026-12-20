@@ -6,7 +6,7 @@
   --rule: #3a3632;
   --pink: #faa0b8;
   --gutter: clamp(20px, 5.6vw, 72px);
-  --logo-font: "Avenir Next", Avenir, "Nunito Sans", sans-serif;
+  --logo-font: "Gill Sans", "Gill Sans MT", Cabin, sans-serif;
   color-scheme: dark;
 }
 
