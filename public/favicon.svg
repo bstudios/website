@@ -9,14 +9,14 @@
     </g>
   </g>
   <g id="Squares">
-    <rect x="2500" y="3300"/>
-    <rect x="3800" y="2700"/>
-    <rect x="5450" y="2900"/>
-    <rect x="6900" y="3050"/>
-    <rect x="2900" y="4650"/>
-    <rect x="4500" y="4350"/>
-    <rect x="5800" y="4300"/>
-    <rect x="7300" y="4850"/>
-    <rect x="4400" y="5650"/>
+    <rect x="2500" y="3300" width="1000" height="1000"/>
+    <rect x="3800" y="2700" width="1300" height="1300"/>
+    <rect x="5450" y="2900" width="1050" height="1050"/>
+    <rect x="6900" y="3050" width="1100" height="1100"/>
+    <rect x="2900" y="4650" width="1250" height="1250"/>
+    <rect x="4500" y="4350" width="1000" height="1000"/>
+    <rect x="5800" y="4300" width="1300" height="1300"/>
+    <rect x="7300" y="4850" width="900" height="900"/>
+    <rect x="4400" y="5650" width="1100" height="1100"/>
   </g>
 </svg>
