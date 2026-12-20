@@ -1,14 +1,14 @@
 # Bithell Studios
 
-> Bithell Studios Ltd is a creative development studio based in the UK, run by James Bithell. It builds websites, apps, SaaS products and peripherals, with a focus on the live events and entertainment industry.
+> Bithell Studios Ltd is a creative development studio based in the UK, run by James Bithell. It builds websites, apps, hosted platforms, custom systems and peripherals for organisations of all sizes.
 
 Registered in England and Wales, company number 11918238.
 
 ## Pages
 
-- [Home](https://bithell.studios/): What the studio does — websites and apps, SaaS, custom development, and tools for theatre, AV and broadcast.
+- [Home](https://bithell.studios/): What the studio does — hosted platforms, websites and apps, custom builds and peripherals.
 - [Projects](https://bithell.studios/projects/): Software built by the studio, including AdamRMS, a hosted rental management system for theatre, AV and broadcast.
-- [Contact](https://bithell.studios/contact/): Email, support tickets and GitHub.
+- [Contact](https://bithell.studios/contact/): Email and GitHub.
 
 ## Elsewhere
 

@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="404" noindex>
+  <section class="wrap lost">
+    <h1 class="display">Page not found</h1>
+    <p class="lead">
+      The page you asked for is not here. You may have mistyped the address, or the page has moved.
+    </p>
+    <p><a href="/">Back to the home page</a></p>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 96px;
+    padding-bottom: 40px;
+  }
+
+  h1 {
+    font-size: clamp(64px, 13vw, 176px);
+  }
+
+  .lead {
+    max-width: 820px;
+    color: var(--soft);
+  }
+</style>

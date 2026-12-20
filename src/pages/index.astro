@@ -1,0 +1,143 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Logo from "../assets/logo.svg";
+
+const services = [
+  {
+    title: "Hosted platforms",
+    text: "Software we build and then keep running ourselves, for anyone from a small team up to a large enterprise.",
+  },
+  {
+    title: "Websites and apps",
+    text: "Web and mobile, responsive, and still quick on an old phone with one bar of signal.",
+  },
+  {
+    title: "Custom builds",
+    text: "One-off systems written around how your team already works, licensed and deployed however suits you.",
+  },
+  {
+    title: "Peripherals",
+    text: "Hardware, for the jobs where software needs a button, a scanner or a box on the wall.",
+  },
+];
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Bithell Studios Ltd",
+  url: "https://bithell.studios/",
+  logo: "https://bithell.studios/images/logo/square.png",
+  email: "support@bithell.studio",
+  founder: { "@type": "Person", name: "James Bithell", url: "https://jbithell.com" },
+  identifier: { "@type": "PropertyValue", propertyID: "Companies House", value: "11918238" },
+  sameAs: ["https://github.com/bstudios"],
+};
+---
+
+<Base header={false}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
+
+  <Hero />
+
+  <section class="wrap split who">
+    <div class="label">
+      <h2>Who we are</h2>
+      <Logo class="logo" role="img" aria-label="Bithell Studios logo" />
+    </div>
+    <p class="body lead">
+      Bithell Studios is a creative development studio in the UK, run by{" "}
+      <a href="https://jbithell.com">James Bithell</a>. We build websites, apps, hosted platforms,
+      custom systems and the odd piece of hardware, for organisations of all sizes.
+    </p>
+  </section>
+
+  <section class="wrap split what" id="what">
+    <h2 class="label">What we do</h2>
+    <div class="body terms">
+      {
+        services.map((service) => (
+          <div class="term">
+            <h3 class="display">{service.title}</h3>
+            <p>{service.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap pink adam" id="adamrms">
+    <h2 class="display">AdamRMS</h2>
+    <div class="about">
+      <p class="intro">
+        A rental management system for theatre, AV and broadcast that keeps equipment, crew and
+        projects in one place.
+      </p>
+      <p>
+        It tracks thousands of assets across sites, stops kit being hired out twice, and handles
+        crewing, invoicing, maintenance and PAT and LOLER testing.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://adam-rms.com">Go to adam-rms.com</a>
+        <a href="/projects/">More about AdamRMS</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .who {
+    padding-top: 120px;
+    padding-bottom: 40px;
+  }
+
+  .who .label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .logo {
+    width: 150px;
+    height: auto;
+  }
+
+  .what {
+    padding-top: 72px;
+    padding-bottom: 130px;
+  }
+
+  .adam {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 56px;
+    padding-top: 80px;
+    padding-bottom: 88px;
+  }
+
+  .adam h2 {
+    flex: 1 1 380px;
+    font-size: clamp(72px, 13vw, 176px);
+    line-height: 0.82;
+  }
+
+  .about {
+    flex: 1 1 380px;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 6px;
+  }
+
+  .intro {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .actions {
+    margin-top: 8px;
+  }
+</style>

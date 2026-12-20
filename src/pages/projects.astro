@@ -1,0 +1,155 @@
+---
+import Base from "../layouts/Base.astro";
+
+const features = [
+  {
+    title: "Assets",
+    text: "Track thousands of assets across multiple sites. Manage barcodes, purchase receipts and maintenance history, and prevent clashing hires.",
+  },
+  {
+    title: "Crew",
+    text: "An internal recruitment platform with self-assignment, questionnaires and CV uploads. Manage crew across all your events.",
+  },
+  {
+    title: "Invoicing",
+    text: "Handle invoicing and financial tracking for events. Keep on top of budgets and billing from one place.",
+  },
+  {
+    title: "Permissions",
+    text: "Granular access controls, so freelancers and staff only see what they need.",
+  },
+  {
+    title: "Public pages",
+    text: "Configurable public pages to show your equipment stock, optionally with availability and pricing, to cut down on enquiries.",
+  },
+  {
+    title: "Scheduling",
+    text: "Keep track of a busy schedule and monitor key stats across all your projects and events.",
+  },
+  {
+    title: "Maintenance",
+    text: "Raise, manage and track maintenance jobs. Handle compliance requirements such as PAT and LOLER testing.",
+  },
+  {
+    title: "Categories",
+    text: "Create and filter custom categories and groups of assets, with email notifications for the groups you want to watch.",
+  },
+];
+---
+
+<Base
+  title="Projects"
+  description="Software projects built by Bithell Studios, including AdamRMS — a hosted rental management system for Theatre, AV and Broadcast."
+>
+  <section class="wrap top">
+    <h1 class="display">Projects</h1>
+    <p class="lead">Software built by Bithell Studios.</p>
+  </section>
+
+  <section class="wrap pink adam">
+    <h2 class="display">AdamRMS</h2>
+    <div class="about">
+      <p class="intro">
+        An advanced rental management system for theatre, AV and broadcast. AdamRMS is an
+        all-in-one hosted solution for bringing together equipment, teams and management.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://adam-rms.com">Go to adam-rms.com</a>
+        <a href="https://adam-rms.com/en/pricing/usd">View pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split block">
+    <h2 class="label">What it does</h2>
+    <div class="body terms">
+      {
+        features.map((feature) => (
+          <div class="term">
+            <h3 class="display">{feature.title}</h3>
+            <p>{feature.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap split block">
+    <h2 class="label">Open source</h2>
+    <div class="body prose">
+      <p class="lead">
+        The original AdamRMS codebase continues as a separate, community-maintained project for
+        self-hosting.
+      </p>
+      <p><a href="https://github.com/adam-rms/adam-rms">AdamRMS Open Source on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="wrap split block">
+    <h2 class="label">Telemetry</h2>
+    <div class="body prose">
+      <p class="lead">
+        We operate a transparent telemetry platform for monitoring the health and usage of our
+        products.
+      </p>
+      <p><a href="https://telemetry.bithell.studio">View the telemetry dashboard</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 96px;
+    padding-bottom: 72px;
+  }
+
+  h1 {
+    font-size: clamp(64px, 13vw, 176px);
+  }
+
+  .top .lead {
+    color: var(--soft);
+  }
+
+  .adam {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 56px;
+    padding-top: 80px;
+    padding-bottom: 88px;
+  }
+
+  .adam h2 {
+    flex: 1 1 380px;
+    font-size: clamp(72px, 13vw, 176px);
+    line-height: 0.82;
+  }
+
+  .about {
+    flex: 1 1 380px;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 6px;
+  }
+
+  .intro {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .block {
+    padding-top: 110px;
+  }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+</style>
