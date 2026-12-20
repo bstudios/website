@@ -15,7 +15,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/archivo": "^5.3.1",
-    "@fontsource/cabin": "^5.3.1",
+    "@fontsource-variable/cabin": "^5.3.1",
     "astro": "^7.5.2"
   },
   "devDependencies": {
