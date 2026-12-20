@@ -23,7 +23,7 @@ const contactMethods = [
   {
     icon: IconBrandGithub,
     title: "GitHub",
-    description: "Report bugs or contribute to our open source projects.",
+    description: "Browse our public code and report issues.",
     action: "github.com/bstudios",
     href: "https://github.com/bstudios",
   },

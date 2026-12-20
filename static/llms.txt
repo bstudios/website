@@ -7,10 +7,11 @@ Registered in England and Wales, company number 11918238.
 ## Pages
 
 - [Home](https://bithell.studios/): What the studio does — websites and apps, SaaS, custom development, and tools for theatre, AV and broadcast.
-- [Projects](https://bithell.studios/projects/): Software built by the studio, including AdamRMS, a rental management system for theatre, AV and broadcast.
+- [Projects](https://bithell.studios/projects/): Software built by the studio, including AdamRMS, a hosted rental management system for theatre, AV and broadcast.
 - [Contact](https://bithell.studios/contact/): Email, support tickets and GitHub.
 
 ## Elsewhere
 
-- [AdamRMS](https://adam-rms.com): Rental management system for theatre, AV and broadcast.
-- [GitHub](https://github.com/bstudios): Open-source code from Bithell Studios.
+- [AdamRMS](https://adam-rms.com): Hosted rental management system for theatre, AV and broadcast.
+- [AdamRMS Open Source](https://github.com/adam-rms/adam-rms): The original AdamRMS codebase, continued as a separate, community-maintained project.
+- [GitHub](https://github.com/bstudios): Public code from Bithell Studios.
