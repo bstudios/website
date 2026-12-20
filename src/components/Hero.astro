@@ -1,0 +1,204 @@
+---
+import Header from "./Header.astro";
+
+// Four fixtures along the top edge, as x positions in a 0-1000 space.
+const fixtures = [110, 370, 640, 900];
+const colours = ["#faa0b8", "#ffffff", "#faa0b8", "#ffffff"];
+const opacities = [0.17, 0.08, 0.2, 0.09];
+const points = (fx: number, ex: number) =>
+  `${fx - 16},-30 ${fx + 16},-30 ${ex + 150},1030 ${ex - 150},1030`;
+---
+
+<section class="hero wrap" data-hero>
+  <svg class="beams" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    {
+      fixtures.map((fx, i) => (
+        <polygon data-fx={fx} points={points(fx, 500)} fill={colours[i]} opacity={opacities[i]} />
+      ))
+    }
+  </svg>
+  <div class="fade" aria-hidden="true"></div>
+
+  <Header />
+
+  <div class="pitch">
+    <h1 class="display" data-headline>We build the tech that runs behind the scenes.</h1>
+    <div class="under">
+      <p class="sub">
+        Websites, apps, hosted platforms, internal systems, the odd piece of hardware. If your
+        organisation depends on it working, that is the kind of thing we build.
+      </p>
+      <p class="hint" data-hint aria-hidden="true">Move your pointer. The lights will follow.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    min-height: min(820px, 100svh);
+    padding-bottom: 48px;
+  }
+
+  .beams,
+  .fade {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .beams {
+    top: 0;
+    height: 100%;
+    filter: blur(2px);
+  }
+
+  .beams polygon {
+    mix-blend-mode: screen;
+  }
+
+  .fade {
+    bottom: 0;
+    height: 30%;
+    background: linear-gradient(rgba(0, 0, 0, 0), #000000);
+  }
+
+  .pitch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* The headline is dim except where the lights land. */
+  h1 {
+    font-size: clamp(54px, 11.4vw, 150px);
+    line-height: 0.86;
+    letter-spacing: -0.005em;
+    color: #8d8880;
+    background-image: radial-gradient(circle 460px at var(--lit, 50%) 50%, #fffaf0 0%, #fffaf0 30%, #8d8880 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .under {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 48px;
+  }
+
+  .sub {
+    max-width: 470px;
+    font-size: 19px;
+    color: var(--soft);
+  }
+
+  .hint {
+    display: none;
+    font-size: 15px;
+    color: var(--soft);
+    transition: opacity 0.4s;
+  }
+
+  .hint[data-gone] {
+    opacity: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hint {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hint {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // The four beams meet at one spot on the bottom edge. That spot follows the
+  // pointer left and right, each beam at its own speed, and drifts when idle.
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  const headline = hero?.querySelector<HTMLElement>("[data-headline]");
+  const hint = hero?.querySelector<HTMLElement>("[data-hint]");
+  const beams = Array.from(hero?.querySelectorAll<SVGPolygonElement>("polygon") ?? []);
+
+  if (hero && headline && beams.length) {
+    const fixtures = beams.map((beam) => Number(beam.dataset.fx));
+    const lag = [0.16, 0.07, 0.11, 0.05];
+    const aim = fixtures.map(() => 500);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let target = 500;
+    let lastMove = -Infinity;
+    let frame = 0;
+    let visible = true;
+
+    const draw = () => {
+      let sum = 0;
+      beams.forEach((beam, i) => {
+        const fx = fixtures[i];
+        const ex = aim[i];
+        sum += ex;
+        beam.setAttribute(
+          "points",
+          `${fx - 16},-30 ${fx + 16},-30 ${(ex + 150).toFixed(1)},1030 ${(ex - 150).toFixed(1)},1030`,
+        );
+      });
+      const box = hero.getBoundingClientRect();
+      const text = headline.getBoundingClientRect();
+      if (box.width && text.width) {
+        const x = box.left + (sum / beams.length / 1000) * box.width;
+        headline.style.setProperty("--lit", `${(((x - text.left) / text.width) * 100).toFixed(1)}%`);
+      }
+    };
+
+    const step = (now: number) => {
+      frame = 0;
+      const still = reduced.matches;
+      const idle = !still && now - lastMove > 2500;
+      if (idle) target = 500 + 380 * Math.sin((now / 1000) * 0.31);
+      let far = 0;
+      aim.forEach((x, i) => {
+        const k = still ? 1 : idle ? lag[i] * 0.35 : lag[i];
+        aim[i] = x + (target - x) * k;
+        far = Math.max(far, Math.abs(target - aim[i]));
+      });
+      draw();
+      if (visible && (!still || far > 0.5)) frame = requestAnimationFrame(step);
+    };
+
+    const kick = () => {
+      if (!frame && visible) frame = requestAnimationFrame(step);
+    };
+
+    hero.addEventListener("pointermove", (event) => {
+      const box = hero.getBoundingClientRect();
+      if (!box.width) return;
+      target = ((event.clientX - box.left) / box.width) * 1000;
+      lastMove = performance.now();
+      hint?.setAttribute("data-gone", "");
+      kick();
+    });
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) kick();
+    }).observe(hero);
+
+    reduced.addEventListener("change", kick);
+    window.addEventListener("resize", draw);
+    draw();
+    kick();
+  }
+</script>

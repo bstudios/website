@@ -1,0 +1,60 @@
+---
+const links = [
+  { href: "/#what", label: "What we do" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/contact/", label: "Get in touch" },
+];
+const here = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/">Bithell Studios</a>
+  <nav aria-label="Main">
+    {
+      links.map((link) => (
+        <a href={link.href} aria-current={here === link.href ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-top: 26px;
+  }
+
+  .wordmark {
+    font-family: var(--logo-font);
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 0;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 30px;
+    font-size: 16px;
+  }
+
+  nav a {
+    padding: 12px 0;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current="page"] {
+    text-decoration: underline;
+  }
+</style>
