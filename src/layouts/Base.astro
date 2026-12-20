@@ -68,9 +68,11 @@ const image = new URL("/images/og.png", Astro.site).href;
         <a class="display email" href="mailto:support@bithell.studio">support@bithell.studio</a>
       </div>
       <div class="small">
-        <span>Bithell Studios Ltd. Registered in England and Wales, no. 11918238.</span>
+        <span>
+          &copy;{new Date().getFullYear()} Bithell Studios Ltd.
+          <a href="https://find-and-update.company-information.service.gov.uk/company/11918238">Registered in England and Wales &#x2116;11918238</a>
+        </span>
         <nav aria-label="Elsewhere">
-          <a href="https://bstudios.freshdesk.com/support/tickets/new">Support ticket</a>
           <a href="https://github.com/bstudios">GitHub</a>
           <a href="https://telemetry.bithell.studio">Telemetry</a>
           <a href="https://myapps.microsoft.com/?whr=bithell.studio">Office 365</a>
