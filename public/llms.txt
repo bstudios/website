@@ -6,9 +6,9 @@ Registered in England and Wales, company number 11918238.
 
 ## Pages
 
-- [Home](https://bithell.studios/): What the studio does — hosted platforms, websites and apps, custom builds and peripherals.
-- [Projects](https://bithell.studios/projects/): Software built by the studio, including AdamRMS, a hosted rental management system for theatre, AV and broadcast.
-- [Contact](https://bithell.studios/contact/): Email and GitHub.
+- [Home](https://bithell.studio/): What the studio does — hosted platforms, websites and apps, custom builds and peripherals.
+- [Projects](https://bithell.studio/projects/): Software built by the studio, including AdamRMS, a hosted rental management system for theatre, AV and broadcast.
+- [Contact](https://bithell.studio/contact/): Email and GitHub.
 
 ## Elsewhere
 
