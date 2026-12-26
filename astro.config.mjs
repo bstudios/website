@@ -3,7 +3,7 @@ import cloudflare from "@astrojs/cloudflare";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://bithell.studios",
+  site: "https://bithell.studio",
   trailingSlash: "always",
   integrations: [sitemap()],
   // Every page is prerendered, so the Worker only serves static assets: no
